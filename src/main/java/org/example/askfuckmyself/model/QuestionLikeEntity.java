@@ -1,41 +1,40 @@
 package org.example.askfuckmyself.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+
+import java.io.Serializable;
 
 @Entity
-public class QuestionLikeEntity {
+@IdClass(QuestionLikeId.class)
+public class QuestionLikeEntity implements Serializable {
 
     @Id
     @ManyToOne
-    @JoinColumn(table = "question", name = "questionId")
-    private Integer questionId;
+    @JoinColumn(name = "questionId")
+    private QuestionEntity questionId;
 
     @Id
     @ManyToOne
-    @JoinColumn(table = "user", name = "userId")
-    private int userId;
+    @JoinColumn(name = "userId")
+    private UserEntity userId;
 
-    public QuestionLikeEntity(int questionId, int userId) {
-        this.questionId = questionId;
-        this.userId = userId;
+    public QuestionLikeEntity() {
+
     }
 
-    public int getQuestionId() {
+    public QuestionEntity getQuestionId() {
         return questionId;
     }
 
-    public void setQuestionId(int questionId) {
+    public void setQuestionId(QuestionEntity questionId) {
         this.questionId = questionId;
     }
 
-    public int getUserId() {
+    public UserEntity getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(UserEntity userId) {
         this.userId = userId;
     }
 }

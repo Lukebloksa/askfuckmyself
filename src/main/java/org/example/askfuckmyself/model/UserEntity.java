@@ -1,7 +1,7 @@
 package org.example.askfuckmyself.model;
 
-import com.sun.istack.NotNull;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 

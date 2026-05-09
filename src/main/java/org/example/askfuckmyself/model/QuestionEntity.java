@@ -1,7 +1,7 @@
 package org.example.askfuckmyself.model;
 
-import com.sun.istack.NotNull;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -10,6 +10,7 @@ public class QuestionEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "questionId")
     private Integer questionId;
 
     @NotNull
@@ -18,12 +19,12 @@ public class QuestionEntity {
     private String answer;
 
     @ManyToOne
-    @JoinColumn(name = "userId")
-    private int authorId;
+    @JoinColumn(name = "authorId")
+    private UserEntity author;
 
     @ManyToOne
-    @JoinColumn(name = "userId")
-    private int targetId;
+    @JoinColumn(name = "targetId")
+    private UserEntity target;
 
     @NotNull
     private LocalDateTime createdAt;
@@ -31,14 +32,8 @@ public class QuestionEntity {
     @NotNull
     private LocalDateTime updatedAt;
 
-    public QuestionEntity(int questionId, String question, String answer, int authorId, int targetId, LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.questionId = questionId;
-        this.question = question;
-        this.answer = answer;
-        this.authorId = authorId;
-        this.targetId = targetId;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+    public QuestionEntity() {
+
     }
 
     public int getQuestionId() {
@@ -65,20 +60,20 @@ public class QuestionEntity {
         this.answer = answer;
     }
 
-    public int getAuthorId() {
-        return authorId;
+    public UserEntity getAuthor() {
+        return author;
     }
 
-    public void setAuthorId(int authorId) {
-        this.authorId = authorId;
+    public void setAuthorId(UserEntity author) {
+        this.author = author;
     }
 
-    public int getTargetId() {
-        return targetId;
+    public UserEntity getTargetId() {
+        return target;
     }
 
-    public void setTargetId(int targetId) {
-        this.targetId = targetId;
+    public void setTargetId(UserEntity target) {
+        this.target = target;
     }
 
     public LocalDateTime getCreatedAt() {

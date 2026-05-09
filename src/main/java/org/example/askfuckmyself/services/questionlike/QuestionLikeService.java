@@ -1,9 +1,11 @@
 package org.example.askfuckmyself.services.questionlike;
 
-import org.aspectj.weaver.patterns.TypePatternQuestions;
+import org.example.askfuckmyself.model.QuestionEntity;
+import org.example.askfuckmyself.model.QuestionLikeEntity;
+import org.example.askfuckmyself.model.UserEntity;
 
 public interface QuestionLikeService {
-    public void questionLike(TypePatternQuestions.Question question);
+    public QuestionLikeEntity questionLike(QuestionEntity question, UserEntity user);
 
-    public void questionUnlike(TypePatternQuestions.Question question);
+    public void questionUnlike(int question, int user);
 }

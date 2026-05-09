@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>User Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    h1 { color: #333; text-align: center; }
+    p { text-align: center; color: #555; margin: 10px 0; }
+    span { font-weight: bold; }
+    a { color: #007bff; text-decoration: none; padding: 10px 20px; background-color: #fff; border: 1px solid #007bff; border-radius: 4px; }
+    a:hover { background-color: #007bff; color: white; }
+  </style>
+</head>
+<body>
+  <h1>User Information</h1>
+  <p th:if="${user}">Email: <span th:text="${user.email}"></span></p>
+  <p th:if="${user}">Full Name: <span th:text="${user.fullName}"></span></p>
+  <p th:if="${user}">Bio: <span th:text="${user.bio}"></span></p>
+  <p th:if="${user}">Picture ID: <span th:text="${user.picture}"></span></p>
+  <a th:href="@{/dashboard}">Back to Dashboard</a>
+</body>
+</html>
