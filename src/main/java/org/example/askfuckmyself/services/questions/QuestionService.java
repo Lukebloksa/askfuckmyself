@@ -33,4 +33,14 @@ public interface QuestionService {
     public void deleteQuestion(QuestionEntity question);
 
     public QuestionEntity getQuestionById(int questionId);
+
+    List<QuestionEntity> getAnsweredQuestions(int userId);
+
+    int getQuestionCountForUser(int userId);
+
+    int getLikesCount(int questionId);
+
+    void answerQuestion(int questionId, String answer, int userId);
+
+    void deleteQuestionAuthored(int questionId, int userId);
 }

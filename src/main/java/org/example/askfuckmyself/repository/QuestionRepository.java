@@ -9,4 +9,8 @@ public interface QuestionRepository extends JpaRepository<QuestionEntity, Intege
     List<QuestionEntity> getQuestionByAuthorId(int userId);
 
     QuestionEntity deleteQuestionByQuestionId(int questionId);
+
+    List<QuestionEntity> findByTarget_UserIdAndAnswerNot(int targetId, String emptyString);
+
+    int countByTarget_UserId(int targetId);
 }

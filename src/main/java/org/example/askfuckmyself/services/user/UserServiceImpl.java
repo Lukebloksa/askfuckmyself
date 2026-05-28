@@ -25,8 +25,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserEntity getUserById(int userId) {
-        UserEntity user = new UserEntity();
-        userRepository.findByUserId(userId);
-        return user;
+        return userRepository.findByUserId(userId);
     }
 }

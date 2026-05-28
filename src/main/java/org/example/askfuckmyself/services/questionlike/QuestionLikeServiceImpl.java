@@ -9,7 +9,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class QuestionLikeServiceImpl implements QuestionLikeService {
 
-    public QuestionLikeRepository questionLikeRepository;
+    private final QuestionLikeRepository questionLikeRepository;
+
+    public QuestionLikeServiceImpl(QuestionLikeRepository questionLikeRepository) {
+        this.questionLikeRepository = questionLikeRepository;
+    }
 
     @Override
     public QuestionLikeEntity questionLike(QuestionEntity question, UserEntity user) {
@@ -22,6 +26,6 @@ public class QuestionLikeServiceImpl implements QuestionLikeService {
 
     @Override
     public void questionUnlike(int questionId, int userId) {
-        questionLikeRepository.deleteQuestionLikeEntityByQuestionIdAndUserId(questionId, userId);
+        questionLikeRepository.deleteByQuestionIdAndUserId(questionId, userId);
     }
 }

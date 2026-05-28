@@ -10,7 +10,7 @@
     .add-question-form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
     .add-question-form label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
     .add-question-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-    .add-question-form input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .add-question-form input, .add-question-form select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
     .add-question-form button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
     .add-question-form button:hover { background-color: #218838; }
     .questions-list { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
@@ -30,46 +30,68 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Welcome to your Dashboard!</h1>
+<div class="container">
+  <h1>Welcome to your Dashboard!</h1>
 
-    <div class="add-question-form">
-      <h2>Ask a Question</h2>
-      <form th:action="@{/addQuestion}" method="post">
-        <label for="question">Question:</label>
-        <textarea id="question" name="question" required></textarea>
-        <label for="targetUserId">Ask to User:</label>
-        <select id="targetUserId" name="targetUserId" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
-          <option value="">-- Select a user --</option>
-          <option th:each="u : ${users}" th:value="${u.userId}" th:text="${u.fullName}"></option>
-        </select>
-        <button type="submit">Add Question</button>
+  <div class="add-question-form">
+    <h2>Ask a Question</h2>
+    <form th:action="@{/addQuestion}" method="post">
+      <label for="question">Question:</label>
+      <textarea id="question" name="question" required></textarea>
+      <label for="targetUserId">Ask to User:</label>
+      <select id="targetUserId" name="targetUserId" required>
+        <option value="">-- Select a user --</option>
+        <option th:each="u : ${users}" th:value="${u.userId}" th:text="${u.fullName}"></option>
+      </select>
+      <button type="submit">Add Question</button>
+    </form>
+  </div>
+
+  <div th:if="${questions}" th:each="question : ${questions}" class="question-item">
+    <div class="question-text">
+      <strong>Otázka:</strong> <span th:text="${question.question}"></span>
+    </div>
+
+    <div class="question-text" th:if="${question.answer != null and question.answer != ''}" style="background-color: #eef; padding: 10px; border-radius: 5px;">
+      <strong>Odpověď:</strong> <span th:text="${question.answer}"></span>
+    </div>
+
+    <div class="question-meta">
+      Od: <span th:text="${question.author != null ? question.author.fullName : 'Anonym'}"></span> |
+      Pro: <span th:text="${question.targetId.fullName}"></span> |
+      <strong>Lajky: <span th:text="${question.likesCount}"></span></strong>
+    </div>
+
+    <div class="question-actions">
+      <form th:action="@{/likeQuestion}" method="post" style="display: inline;">
+        <input type="hidden" name="questionId" th:value="${question.questionId}">
+        <button type="submit" class="like-btn">👍 Lajk</button>
+      </form>
+      <form th:action="@{/unlikeQuestion}" method="post" style="display: inline;">
+        <input type="hidden" name="questionId" th:value="${question.questionId}">
+        <button type="submit" class="unlike-btn">👎 Odebrat lajk</button>
+      </form>
+      <form th:if="${session.user != null and session.user.userId == question.targetId.userId}" th:action="@{/deleteQuestion}" method="post" style="display: inline;">
+        <input type="hidden" name="questionId" th:value="${question.questionId}">
+        <button type="submit" style="background-color: #dc3545; color: white; padding: 5px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">🗑 Smazat</button>
       </form>
     </div>
 
-    <div class="questions-list">
-      <h2>Questions</h2>
-      <div th:if="${questions}" th:each="question : ${questions}" class="question-item">
-        <div class="question-text" th:text="${question.text}"></div>
-        <div class="question-meta">
-          Asked by: <span th:text="${question.asker.fullName}"></span> |
-          To: <span th:text="${question.targetUser.fullName}"></span>
-        </div>
-        <div class="question-actions">
-          <form th:action="@{/likeQuestion}" method="post" style="display: inline;">
-            <input type="hidden" name="questionId" th:value="${question.questionId}">
-            <button type="submit" class="like-btn">👍 Like</button>
-          </form>
-          <form th:action="@{/unlikeQuestion}" method="post" style="display: inline;">
-            <input type="hidden" name="questionId" th:value="${question.questionId}">
-            <button type="submit" class="unlike-btn">👎 Unlike</button>
-          </form>
-        </div>
+    <div th:if="${session.user != null and session.user.userId == question.targetId.userId and (question.answer == null or question.answer == '')}" style="margin-top: 15px;">
+      <form th:action="@{/answerQuestion}" method="post">
+        <input type="hidden" name="questionId" th:value="${question.questionId}">
+        <textarea name="answer" required placeholder="Napiš svou odpověď..." style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></textarea>
+        <button type="submit" style="padding: 10px; background-color: #ff9900; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px;">Odpovědět na otázku</button>
+      </form>
+      <div th:if="${session.user != null and session.user.userId == question.targetId.userId and question.answer != null and question.answer != ''}" style="margin-top: 5px;">
+        <form th:action="@{/deleteAnswer}" method="post">
+          <input type="hidden" name="questionId" th:value="${question.questionId}">
+          <button type="submit" style="padding: 5px 10px; background-color: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Odstranit text odpovědi</button>
+        </form>
       </div>
-      <p th:if="${#lists.isEmpty(questions)}">No questions available.</p>
     </div>
-
-    <a th:href="@{/userPage}" class="nav-link">Go to User Page</a>
   </div>
+
+  <a th:if="${session.user != null}" th:href="@{'/user/' + ${session.user.userId}}" class="nav-link">Můj profil</a></div>
 </body>
 </html>

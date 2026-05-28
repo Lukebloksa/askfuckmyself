@@ -2,6 +2,7 @@ package org.example.askfuckmyself.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.Formula;
 
 import java.time.LocalDateTime;
 
@@ -31,6 +32,17 @@ public class QuestionEntity {
 
     @NotNull
     private LocalDateTime updatedAt;
+
+    @Formula("(SELECT COUNT(*) FROM question_like_entity ql WHERE ql.question_id = question_id)")
+    private int likesCount;
+
+    public int getLikesCount() {
+        return likesCount;
+    }
+
+    public void setLikesCount(int likesCount) {
+        this.likesCount = likesCount;
+    }
 
     public QuestionEntity() {
 
